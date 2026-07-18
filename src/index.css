@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #3b82f6;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+/* Smooth scrolling for section navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for command palette etc */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #475569;
+}
+
+/* Command palette styling */
+.command-palette {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Section entrance will be handled by framer-motion */
+
+/* Bottom nav active state */
+.nav-item-active {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* Subtle card styles */
+.card {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+/* Skill tags */
+.skill-tag {
+  transition: all 0.1s ease;
+}
+
+.skill-tag:hover {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.dark .skill-tag:hover {
+  background-color: #1e3a8a;
+  color: #bfdbfe;
+}

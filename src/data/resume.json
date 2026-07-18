@@ -1,0 +1,116 @@
+{
+  "basics": {
+    "name": "Mohaan Balakrishnan",
+    "title": "Software Engineering Manager",
+    "location": "Chennai, India",
+    "email": "mohaanbalakrishnan@gmail.com",
+    "profiles": {
+      "github": "https://github.com/mohaanwrites",
+      "linkedin": "https://linkedin.com/in/mohaanbalakrishnan"
+    }
+  },
+  "summary": "Outcome-driven Software Engineering Manager with 15+ years of experience delivering scalable, high-performance product experiences. I specialise in turning complex problems into simple, reliable systems and workflows, with a strong focus on design systems, accessibility, and engineering craft. Currently leading an enterprise-grade health‑tech team building a UK Community Care EPR as an Engineering Manager, I combine hands-on technical expertise with strategic technical leadership to drive product quality, velocity, and operational excellence.",
+  "experience": [
+    {
+      "company": "EMIS",
+      "title": "Engineering Manager",
+      "startDate": "2018-04",
+      "endDate": "Present",
+      "location": "Chennai, India",
+      "highlights": [
+        "Led high-performance team of 20+ engineers delivering and scaling a $18M enterprise EHR platform serving 400+ UK healthcare organizations (85K daily active users) with full FHIR, HL7 & GDPR compliance.",
+        "Spearheaded enterprise-grade AI SDLC transformation using AI Skills, Guardrails & Steers to enable deterministic production code at pace. Moved beyond PoCs to reliable, governed AI-augmented workflows, significantly boosting velocity and engineering throughput.",
+        "Owned technical direction and architecture for distributed cloud-native EHR platform on AWS — designing scalable microservices, RESTful APIs and modern web components with ReactJS frontend integration. Led architecture reviews and enforced code quality standards.",
+        "Drove engineering excellence through matured CI/CD (GitHub Actions, Azure DevOps), DevOps practices, observability and modern release management — improving deployment frequency and sprint predictability by 20%.",
+        "Partnered with product teams and UK stakeholders across time zones to translate business goals into quarterly roadmaps; demonstrated strong cross-timezone collaboration.",
+        "Acted as hands-on technical leader — conducting architecture reviews, unblocking complex distributed systems challenges, and stepping in on critical design issues while mentoring the team.",
+        "Collaborated with C-level and directors to define roadmaps and influence product strategy, achieving 15% higher feature adoption and 25% faster time-to-market.",
+        "Built strong client relationships through Healthcare User Group (100+ members) and mentored talent via 1:1s and development plans, promoting 3 engineers (2 to Senior, 1 to Expert) in 18 months while maintaining high retention and improving NPS by 30%.",
+        "Implemented process improvements (TDD, pair programming, AI tooling) and synthetic data generation, reducing test data lead time by 30%."
+      ]
+    },
+    {
+      "company": "Aspire Systems India Pvt Ltd",
+      "title": "Module Leader",
+      "startDate": "2013-06",
+      "endDate": "2018-04",
+      "location": "Chennai, India",
+      "highlights": [
+        "Leading a team of 8 engineers, owning requirements to delivery for a an enterprise grade payment processing platform.",
+        "Involved in code reviews, architecture discussions, and mentoring team members to improve code quality and maintainability.",
+        "Acted as Offshore technical lead collaborating with US-based product owners and architects to deliver high-quality software solutions.",
+        "Modernisation of legacy VB6 application to microservices architecture using .Net framework, Service Bus, WPF, WinForms, and SQL Server, improving performance and maintainability.",
+        "Mentored two junior engineers and established coding standards and best practices, resulting in improved code quality and team productivity."
+      ]
+    },
+    {
+      "company": "Adela Sofware & Service Pvt Ltd",
+      "title": "Software Engineer",
+      "startDate": "2010-07",
+      "endDate": "2013-06",
+      "location": "Tiruchirappalli, India",
+      "highlights": [
+        "Contributed to host framework development for the tax filing windows application OLTDesktop using .NET framework in authentication, context management, and data access areas.",
+        "End to end ownership of individual and coporate tax filing modules of Oklahoma state",
+        "Lead and acquire approvals from the state tax department for tax filing through test cases for E filing, Modernised E filing, 2D and 3D barcode generation",
+        "Acted as point of contact for any production issues and provided support to the customer support team for resolving customer issues."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Jayaram College of Engineering and Technology",
+      "degree": "B.E Computer Science and Engineering",
+      "startDate": "2006-05",
+      "endDate": "2010-04",
+      "location": "Tiruchirappalli, India",
+      "description": "Core focus on algorithms, data structures, and software engineering principles. Completed a final year project on 'Monitoring Online Tests through Data Visualization' which involved designing a web application using ASP.Net to visualize and analyze online test data for educational institutions."
+    }
+  ],
+  "skills": {
+    "languages": ["C#", "TypeScript", "JavaScript", "HTML/CSS"],
+    "frameworks": [".NET", "React", "Tailwind CSS", "Framer Motion"],
+    "tools": ["Azure Boards", "Aha!", "Confluence", "Vercel"],
+    "cloud": ["AWS", "Azure", "Docker", "Kubernetes"],
+    "databases": ["SQL Server", "PostgreSQL", "DynamoDB", "Redis"],
+    "domain": ["Healthcare", "Finance", "Taxation", "Enterprise SaaS"],
+    "devops": ["GitHub Actions", "Observability", "Release Management", "Synthetic Data Generation"],
+    "genai": ["GitHub Copilot", "AI SDLC", "Guardrails", "Steers", "Prompt Engineering"],
+    "other": ["Design Systems", "Performance", "Design Engineering" ]
+  },
+  "projects": [
+    {
+      "name": "EMIS-X",
+      "description": "Next generation enterprise Saas platform focussing on EHR, AI, and interoperability for GP practices and community care organisations across the UK",
+      "url": "https://www.emishealth.com/emis-x/emis-x-gp",
+      "tech": ["React", "TypeScript", "AWS", ".NET Web API", "PostgreSQL"],
+      "highlights": ["Next generation EHR platform MVP currently used by early adopter GP practices and community care organisations across the UK"]
+    },
+    {
+      "name": "EMISWeb Community",
+      "description": "Enterprise grade EHR platform for Community Care Organisations and Clinical Services across the UK",
+      "url": "https://emisprod.service-now.com/csm?id=emisweb_community_home",
+      "tech": [".NET Framework", "WPF", "WinForms", "SQL Server", "Remoting"],
+      "highlights": ["Used by Community Care Organisations and Clinical Services across the UK"]
+    },
+    {
+      "name": "iPay - Transaction Processing Engine",
+      "description": "Backend transaction processing engine for ACH payments, used by banks and credit unions across the US",
+      "url": "https://www.jackhenry.com/what-we-offer/payments/ach-payments",
+      "tech": ["Azure Service Bus", "Windows Services", ".NET Framework", "ASP.NET MVC", "SQL Server"],
+      "highlights": ["Built for iPay Technologies, a Jack Henry & Associates company to process payments of banks and credit unions across the US"]
+    },
+    {
+      "name": "Online Taxes Inc.",
+      "description": "Tax filing platform for US citizens and businesses, providing state and federal tax filing services",
+      "url": "https://www.olt.com/main/home/default.php?affiliate=&linkID=",
+      "tech": ["PHP", "Web Services", ".NET Framework", "WinForms", "SQL Server"],
+      "highlights": ["Started career as intern and developer for a startup to build a tax filing platform for US citizens and businesses"]
+    }
+  ],
+  "certifications": [
+  ],
+  "meta": {
+    "lastUpdated": "2026-07-08"
+  }
+}
