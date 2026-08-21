@@ -2,7 +2,7 @@
 
 Personal site of [Mohaan Balakrishnan](https://mohaanbalakrishnan.dev), a Software Engineering Manager based in Chennai.
 
-Live: **https://mohaanbalakrishnan.dev**
+Live: **<https://mohaanbalakrishnan.dev>**
 
 The homepage is a single-page resume. Notes and quotes live on hash routes off the homepage.
 
