@@ -11,7 +11,7 @@ export default function Skills({ skills }: SkillsProps) {
     { label: 'Frameworks & Libraries', items: skills.frameworks },
     { label: 'Tools', items: skills.tools },
     { label: 'Cloud', items: skills.cloud },
-    { label: 'Queues', items: skills.queues },
+    { label: 'Message Queues', items: skills.queues },
     { label: 'Platforms', items: skills.platform },
     { label: 'Databases', items: skills.databases },
     { label: 'Domain', items: skills.domain },

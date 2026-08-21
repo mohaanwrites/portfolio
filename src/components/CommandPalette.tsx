@@ -2,32 +2,30 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, ArrowRight } from 'lucide-react';
 
-interface Section {
+export interface PaletteItem {
   id: string;
   label: string;
-  icon: string;
 }
 
 interface CommandPaletteProps {
-  sections: Section[];
+  items: PaletteItem[];
   onNavigate: (id: string) => void;
   onClose: () => void;
 }
 
-export default function CommandPalette({ sections, onNavigate, onClose }: CommandPaletteProps) {
+export default function CommandPalette({ items, onNavigate, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const filtered = sections.filter((s) =>
-    s.label.toLowerCase().includes(query.toLowerCase())
+  const filtered = items.filter((item) =>
+    item.label.toLowerCase().includes(query.toLowerCase())
   );
 
-  // Keyboard navigation inside palette
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setSelectedIndex((i) => Math.min(i + 1, filtered.length - 1));
+        setSelectedIndex((i) => Math.min(i + 1, Math.max(filtered.length - 1, 0)));
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault();
@@ -43,7 +41,6 @@ export default function CommandPalette({ sections, onNavigate, onClose }: Comman
     return () => window.removeEventListener('keydown', handleKey);
   }, [filtered, selectedIndex, onNavigate]);
 
-  // Reset index when query changes
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
@@ -58,29 +55,27 @@ export default function CommandPalette({ sections, onNavigate, onClose }: Comman
         className="command-palette w-full max-w-md mx-4 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search input */}
         <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-zinc-800">
           <Search className="text-slate-400" size={18} />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to section..."
+            placeholder="Jump to section or note…"
             className="flex-1 bg-transparent outline-none text-base placeholder:text-slate-400"
           />
           <div className="text-[10px] px-2 py-px rounded bg-slate-100 dark:bg-zinc-800 text-slate-500">ESC</div>
         </div>
 
-        {/* Results */}
         <div className="max-h-[320px] overflow-auto py-2">
           {filtered.length === 0 && (
             <div className="px-4 py-8 text-center text-sm text-slate-500">No matching sections.</div>
           )}
 
-          {filtered.map((section, index) => (
+          {filtered.map((item, index) => (
             <button
-              key={section.id}
-              onClick={() => onNavigate(section.id)}
+              key={item.id}
+              onClick={() => onNavigate(item.id)}
               onMouseEnter={() => setSelectedIndex(index)}
               className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition-colors ${
                 index === selectedIndex
@@ -92,7 +87,7 @@ export default function CommandPalette({ sections, onNavigate, onClose }: Comman
                 <div className="w-8 text-center text-blue-600 dark:text-blue-400">
                   {index + 1}
                 </div>
-                <span className="font-medium">{section.label}</span>
+                <span className="font-medium">{item.label}</span>
               </div>
               <ArrowRight size={16} className={index === selectedIndex ? 'opacity-100' : 'opacity-30'} />
             </button>

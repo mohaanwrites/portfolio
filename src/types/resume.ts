@@ -43,6 +43,8 @@ export interface Skills {
   devops: string[];
   genai: string[];
   other: string[];
+  platform: string[];
+  queues: string[];
 }
 
 export interface Project {
