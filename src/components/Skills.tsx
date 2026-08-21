@@ -9,13 +9,15 @@ export default function Skills({ skills }: SkillsProps) {
   const categories = [
     { label: 'Languages', items: skills.languages },
     { label: 'Frameworks & Libraries', items: skills.frameworks },
-    { label: 'Tools & Platforms', items: skills.tools },
-    { label: 'Other', items: skills.other },
+    { label: 'Tools', items: skills.tools },
     { label: 'Cloud', items: skills.cloud },
+    { label: 'Queues', items: skills.queues },
+    { label: 'Platforms', items: skills.platform },
     { label: 'Databases', items: skills.databases },
     { label: 'Domain', items: skills.domain },
     { label: 'DevOps', items: skills.devops },
     { label: 'Generative AI', items: skills.genai },
+    { label: 'Other', items: skills.other },
   ];
 
   return (

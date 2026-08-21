@@ -12,21 +12,29 @@
   "summary": "Outcome-driven Software Engineering Manager with 15+ years of experience delivering scalable, high-performance product experiences. I specialise in turning complex problems into simple, reliable systems and workflows, with a strong focus on design systems, accessibility, and engineering craft. Currently leading an enterprise-grade health‑tech team building a UK Community Care EPR as an Engineering Manager, I combine hands-on technical expertise with strategic technical leadership to drive product quality, velocity, and operational excellence.",
   "experience": [
     {
-      "company": "EMIS",
+      "company": "Enlivio Health (formerly EMIS)",
       "title": "Engineering Manager",
       "startDate": "2018-04",
       "endDate": "Present",
       "location": "Chennai, India",
       "highlights": [
-        "Led high-performance team of 20+ engineers delivering and scaling a $18M enterprise EHR platform serving 400+ UK healthcare organizations (85K daily active users) with full FHIR, HL7 & GDPR compliance.",
-        "Spearheaded enterprise-grade AI SDLC transformation using AI Skills, Guardrails & Steers to enable deterministic production code at pace. Moved beyond PoCs to reliable, governed AI-augmented workflows, significantly boosting velocity and engineering throughput.",
-        "Owned technical direction and architecture for distributed cloud-native EHR platform on AWS — designing scalable microservices, RESTful APIs and modern web components with ReactJS frontend integration. Led architecture reviews and enforced code quality standards.",
-        "Drove engineering excellence through matured CI/CD (GitHub Actions, Azure DevOps), DevOps practices, observability and modern release management — improving deployment frequency and sprint predictability by 20%.",
-        "Partnered with product teams and UK stakeholders across time zones to translate business goals into quarterly roadmaps; demonstrated strong cross-timezone collaboration.",
-        "Acted as hands-on technical leader — conducting architecture reviews, unblocking complex distributed systems challenges, and stepping in on critical design issues while mentoring the team.",
-        "Collaborated with C-level and directors to define roadmaps and influence product strategy, achieving 15% higher feature adoption and 25% faster time-to-market.",
-        "Built strong client relationships through Healthcare User Group (100+ members) and mentored talent via 1:1s and development plans, promoting 3 engineers (2 to Senior, 1 to Expert) in 18 months while maintaining high retention and improving NPS by 30%.",
-        "Implemented process improvements (TDD, pair programming, AI tooling) and synthetic data generation, reducing test data lead time by 30%."
+        "Scaled engineering team from 5 to 20 during major restructure; built high-performance culture and best practices that lifted productivity 30%",
+        "Led 20+ engineers delivering and scaling an $18M enterprise EHR platform used by 400+ UK organizations and 85K daily active users (full FHIR, HL7 & GDPR compliance)",
+        "Drove AI SDLC transformation with AI Skills, Guardrails & Steers — moved from PoCs to governed, production-grade workflows that significantly increased velocity",
+        "Owned architecture and technical direction for AWS cloud-native EHR platform (microservices, REST APIs, ReactJS); led design reviews and enforced quality standards",
+        "Matured CI/CD, DevOps, observability and release practices (GitHub Actions & Azure DevOps), improving deployment frequency and sprint predictability by 20%",
+        "Partnered with product teams and UK stakeholders across time zones to convert business goals into clear quarterly roadmaps",
+        "Served as hands-on technical leader — unblocked distributed systems issues, conducted architecture reviews, and mentored engineers on critical design decisions",
+        "Collaborated with technical directors and CTOs on product strategy, delivering 25% faster time-to-market",
+        "Mentored team through structured 1:1s and development plans; promoted 3 engineers (2 Senior, 1 Expert) in 18 months while raising NPS 30% and sustaining high retention",
+        "Introduced TDD, pair programming, AI tooling and synthetic data generation, cutting test-data lead time by 30%",
+        "Streamlined critical process bottlenecks through targeted automation and cross-team influence, reducing cycle times and improving delivery predictability",
+        "Fostered a culture of continuous learning and innovation, encouraging engineers to explore new technologies and approaches, resulting in several successful internal hackathons and innovation projects",
+        "Established a mentorship program within the engineering team, pairing junior engineers with senior mentors to accelerate skill development and career growth",
+        "Implemented a comprehensive onboarding program for new hires, reducing ramp-up time and increasing early productivity",
+        "Conducted regular performance reviews and provided constructive feedback, fostering a culture of continuous improvement and professional growth",
+        "Implemented robust security practices and protocols, ensuring the protection of sensitive data and compliance with industry standards and regulations",
+        "Developed and maintained comprehensive documentation for the engineering team, including architecture diagrams, coding standards, and best practices, facilitating knowledge transfer and onboarding of new team members"
       ]
     },
     {
@@ -69,14 +77,16 @@
   ],
   "skills": {
     "languages": ["C#", "TypeScript", "JavaScript", "HTML/CSS"],
-    "frameworks": [".NET", "React", "Tailwind CSS", "Framer Motion"],
+    "frameworks": [".NET", "React", "Tailwind CSS"],
     "tools": ["Azure Boards", "Aha!", "Confluence", "Vercel"],
-    "cloud": ["AWS", "Azure", "Docker", "Kubernetes"],
+    "cloud": ["AWS", "Azure", "Docker", "ECS/EKS"],
+    "queues": ["RabbitMQ", "AWS SNS/SQS", "Pub/Sub"],
+    "platform": ["Terraform", "CI/CD Templates", "Internal Developer Portals", "JFrog Artifactory"],
     "databases": ["SQL Server", "PostgreSQL", "DynamoDB", "Redis"],
     "domain": ["Healthcare", "Finance", "Taxation", "Enterprise SaaS"],
-    "devops": ["GitHub Actions", "Observability", "Release Management", "Synthetic Data Generation"],
+    "devops": ["GitHub Actions", "Dynatrace", "Synthetic Data Generation"],
     "genai": ["GitHub Copilot", "AI SDLC", "Guardrails", "Steers", "Prompt Engineering"],
-    "other": ["Design Systems", "Performance", "Design Engineering" ]
+    "other": ["Release Management", "Incident Management"]
   },
   "projects": [
     {
