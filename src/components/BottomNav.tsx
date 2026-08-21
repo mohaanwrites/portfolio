@@ -74,9 +74,13 @@ export default function BottomNav({ sections, onNavigate }: BottomNavProps) {
           const isActive = activeId === section.id;
 
           return (
-            <button
+            <a
               key={section.id}
-              onClick={() => onNavigate(section.id)}
+              href={`#${section.id}`}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate(section.id);
+              }}
               className={`flex flex-col items-center justify-center gap-px rounded-2xl px-3.5 py-1.5 text-[10px] transition-all min-w-[52px] ${
                 isActive
                   ? 'nav-item-active bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400'
@@ -85,7 +89,7 @@ export default function BottomNav({ sections, onNavigate }: BottomNavProps) {
             >
               <Icon size={15} />
               <span className="font-medium tracking-tight leading-none mt-px">{section.label}</span>
-            </button>
+            </a>
           );
         })}
       </div>

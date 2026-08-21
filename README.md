@@ -2,9 +2,9 @@
 
 Personal site of [Mohaan Balakrishnan](https://mohaanbalakrishnan.dev), a Software Engineering Manager based in Chennai.
 
-Live: **<https://mohaanbalakrishnan.dev>**
+Live: **https://mohaanbalakrishnan.dev**
 
-The homepage is a single-page resume. Notes and quotes live on hash routes off the homepage.
+The homepage is a single-page resume. Notes and quotes are separate URLs so they can be indexed and shared.
 
 **Data-driven.** Resume content lives in `src/data/resume.json`. Quotes live in `src/data/quotes.json`. Notes are markdown files in `content/notes/` — add a file, build, and it publishes.
 
@@ -15,7 +15,7 @@ The homepage is a single-page resume. Notes and quotes live on hash routes off t
 - Framer Motion (section entrance animations)
 - Lucide icons
 - [marked](https://github.com/markedjs/marked) for note markdown
-- Hash views (`#about`, `#notes`, `#notes/slug`, `#quotes`) — no client router
+- Path routes for writing (`/notes`, `/notes/slug`, `/quotes`); section hashes on the homepage (`/#experience`)
 - Light / dark theme (saved in `localStorage`, falls back to system preference)
 - Bottom navigation with scrollspy (portfolio view only)
 - Command palette (`⌘K` / `Ctrl+K` or press `/`)
@@ -47,27 +47,45 @@ Node 20 is what CI uses.
 npm run build
 ```
 
-That runs `tsc -b`, Vite, then `scripts/postbuild.mjs` (writes `dist/CNAME` when `VITE_CNAME` is set).
+That runs `tsc -b`, Vite, then `scripts/postbuild.mjs`. The postbuild step:
 
-One build works in all of these cases because Vite uses `base: './'` (relative asset paths):
+- Writes unique HTML for `/`, `/notes`, `/notes/<slug>`, and `/quotes` (title, description, canonical, Open Graph, JSON-LD, and a content snapshot in `#root`)
+- Writes `sitemap.xml`, `robots.txt`, and `404.html` (SPA fallback)
+- Writes `dist/CNAME` when `VITE_CNAME` is set
 
-- Local dev and preview
-- GitHub Pages project URL: `https://mohaanwrites.github.io/portfolio`
-- Custom domain: `https://mohaanbalakrishnan.dev`
+Vite uses `base: '/'` so nested routes can load `/assets`. The canonical site is the custom domain at the root: `https://mohaanbalakrishnan.dev`.
 
 Push to `master` (or run the workflow manually). GitHub Actions builds and deploys automatically.
 
-## Hash views
+## Routes
 
-| Hash | View |
+| URL | View |
 | --- | --- |
-| `#` or `#about` | Portfolio, scrolled to that section |
-| `#experience`, `#education`, `#skills`, `#projects`, `#certifications`, `#contact` | Same, if that section has data |
-| `#notes` | Notes index |
-| `#notes/guardrails-before-speed` | A single note (filename without `.md`) |
-| `#quotes` | Favourite quotes |
+| `/` or `/#about` | Portfolio, optionally scrolled to that section |
+| `/#experience`, `/#education`, `/#skills`, `/#projects`, `/#certifications`, `/#contact` | Same, if that section has data |
+| `/notes` | Notes index |
+| `/notes/guardrails-before-speed` | A single note (filename without `.md`) |
+| `/quotes` | Favourite quotes |
 
-The document title updates per view (`Mohaan Balakrishnan • Portfolio`, `Quotes • …`, `Guardrails before speed • …`).
+Old hash links (`/#notes`, `/#quotes`) still work and are rewritten to the path form.
+
+Each view updates `document.title`, the meta description, canonical URL, Open Graph tags, and JSON-LD.
+
+## SEO
+
+Search engines and social crawlers get real URLs, not hash fragments:
+
+- Homepage, notes, and quotes are prerendered to static HTML at build time
+- `public/og-image.png` (1200×630) is used for Open Graph / Twitter cards
+- JSON-LD describes a `Person` + `WebSite` + `ProfilePage` on the home page, `CollectionPage` on indexes, and `BlogPosting` on notes
+- `rel="me"` on GitHub and LinkedIn
+- Submit `https://mohaanbalakrishnan.dev/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) after the first deploy of these routes
+
+Regenerate the share card after a name or title change:
+
+```bash
+powershell -File scripts/generate-seo-images.ps1
+```
 
 ## Updating content
 
@@ -84,7 +102,7 @@ Sections render only when they have data. An empty `certifications` array (or mi
 
 ### Quotes
 
-Edit `src/data/quotes.json` (same commit-and-deploy loop as the resume). The `#quotes` page renders the full array, in file order:
+Edit `src/data/quotes.json` (same commit-and-deploy loop as the resume). The `/quotes` page renders the full array, in file order:
 
 ```json
 {
@@ -102,7 +120,7 @@ An empty `quotes` array hides the header link and palette entry.
 
 ### Notes (markdown CMS)
 
-Add a markdown file under `content/notes/`. The filename is the slug (`guardrails-before-speed.md` → `#notes/guardrails-before-speed`).
+Add a markdown file under `content/notes/`. The filename is the slug (`guardrails-before-speed.md` → `/notes/guardrails-before-speed`).
 
 ```markdown
 ---
@@ -119,7 +137,7 @@ Body in markdown.
 - Frontmatter values are single-line (`key: value`).
 - Notes are sorted by date, newest first.
 - `draft: true` hides the note in production builds; it still shows in `npm run dev`.
-- No React or JSON edits are needed to publish a new note.
+- No React or JSON edits are needed to publish a new note. The sitemap and prerendered HTML pick it up on the next build.
 
 Notes and quotes are **not** on the homepage. Open them from the header (`Notes`, `Quotes`) or the command palette.
 
@@ -148,8 +166,7 @@ See `.github/workflows/deploy.yml`.
 
 ### 1) Without custom domain
 
-- Keep repository variable `VITE_CNAME` unset
-- Pages URL stays on `mohaanwrites.github.io/portfolio`
+Nested routes need `base: '/'`, so the GitHub project URL (`mohaanwrites.github.io/portfolio`) is not the canonical host. Prefer the custom domain below.
 
 ### 2) With custom domain
 
@@ -162,14 +179,19 @@ See `.github/workflows/deploy.yml`.
 
 ```text
 content/notes/              ← New note = new .md file
+public/
+├── og-image.png            ← Open Graph / Twitter card
+├── apple-touch-icon.png
+└── favicon.svg
 src/
-├── App.tsx                 ← Layout, hash views, theme, palette
+├── App.tsx                 ← Layout, routes, theme, palette
 ├── main.tsx
 ├── data/
 │   ├── resume.json         ← Resume
 │   └── quotes.json         ← Favourite quotes
 ├── lib/
-│   ├── hashView.ts         ← Parse location.hash
+│   ├── hashView.ts         ← Path + hash routing
+│   ├── seo.ts              ← Titles, descriptions, JSON-LD
 │   ├── notes.ts            ← Load + parse markdown notes
 │   └── quotes.ts
 ├── components/
@@ -183,7 +205,7 @@ src/
 │   └── …                   ← Resume sections
 ├── types/
 └── test/
-scripts/postbuild.mjs       ← Writes dist/CNAME when VITE_CNAME is set
+scripts/postbuild.mjs       ← Prerender, sitemap, robots, CNAME
 .github/workflows/deploy.yml
 ```
 

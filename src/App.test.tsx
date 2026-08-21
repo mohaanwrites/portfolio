@@ -60,6 +60,13 @@ describe('App', () => {
     expect(window.location.hash).toBe('#contact');
   });
 
+  it('exposes crawlable links for notes and quotes', () => {
+    render(<App />);
+
+    expect(screen.getByRole('link', { name: /^notes$/i })).toHaveAttribute('href', '/notes');
+    expect(screen.getByRole('link', { name: /^quotes$/i })).toHaveAttribute('href', '/quotes');
+  });
+
   it('does not show quotes on the landing page', () => {
     render(<App />);
 
@@ -73,9 +80,9 @@ describe('App', () => {
   it('renders every quote on the quotes view', () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /^quotes$/i }));
+    fireEvent.click(screen.getByRole('link', { name: /^quotes$/i }));
 
-    expect(window.location.hash).toBe('#quotes');
+    expect(window.location.pathname).toBe('/quotes');
     expect(screen.getByRole('heading', { name: /lines i keep/i })).toBeInTheDocument();
     expect(screen.getByText(/a complex system that works is invariably found/i)).toBeInTheDocument();
     expect(screen.getByText(/make it work, make it right, make it fast/i)).toBeInTheDocument();
@@ -88,10 +95,10 @@ describe('App', () => {
   it('opens notes without the resume sections or bottom nav', () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /^notes$/i }));
+    fireEvent.click(screen.getByRole('link', { name: /^notes$/i }));
 
-    expect(window.location.hash).toBe('#notes');
-    expect(screen.getByRole('heading', { name: /short notes/i })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/notes');
+    expect(screen.getByRole('heading', { name: /^notes$/i })).toBeInTheDocument();
     expect(screen.getByText(/guardrails before speed/i)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /experience/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /projects/i })).not.toBeInTheDocument();
@@ -101,29 +108,37 @@ describe('App', () => {
   it('opens a note from the index', () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /^notes$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /guardrails before speed/i }));
+    fireEvent.click(screen.getByRole('link', { name: /^notes$/i }));
+    fireEvent.click(screen.getByRole('link', { name: /guardrails before speed/i }));
 
-    expect(window.location.hash).toBe('#notes/guardrails-before-speed');
+    expect(window.location.pathname).toBe('/notes/guardrails-before-speed');
     expect(screen.getByRole('heading', { name: /guardrails before speed/i })).toBeInTheDocument();
     expect(screen.getByText(/concrete defaults/i)).toBeInTheDocument();
   });
 
   it('shows a not-found state for an unknown note slug', () => {
-    window.history.replaceState({}, '', '/#notes/missing-note');
+    window.history.replaceState({}, '', '/notes/missing-note');
 
     render(<App />);
 
     expect(screen.getByText(/could not be found/i)).toBeInTheDocument();
   });
 
+  it('still opens writing views from legacy hash URLs', () => {
+    window.history.replaceState({}, '', '/#quotes');
+
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: /lines i keep/i })).toBeInTheDocument();
+  });
+
   it('returns to the portfolio from the header name', () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /^notes$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /back to portfolio/i }));
+    fireEvent.click(screen.getByRole('link', { name: /^notes$/i }));
+    fireEvent.click(screen.getByRole('link', { name: /back to portfolio/i }));
 
-    expect(window.location.hash).toBe('#about');
+    expect(window.location.pathname).toBe('/');
     expect(screen.getByRole('heading', { name: /a little about me/i })).toBeInTheDocument();
   });
 
@@ -135,7 +150,18 @@ describe('App', () => {
     expect(screen.getByPlaceholderText(/jump to section or note/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /guardrails before speed/i }));
 
-    expect(window.location.hash).toBe('#notes/guardrails-before-speed');
+    expect(window.location.pathname).toBe('/notes/guardrails-before-speed');
     expect(screen.getByRole('heading', { name: /guardrails before speed/i })).toBeInTheDocument();
+  });
+
+  it('updates the document title for writing views', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('link', { name: /^quotes$/i }));
+
+    expect(document.title).toMatch(/quotes/i);
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://mohaanbalakrishnan.dev/quotes',
+    );
   });
 });

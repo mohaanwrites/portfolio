@@ -37,13 +37,13 @@ export default function Contact({ basics }: ContactProps) {
 
       <div className="mt-8 flex gap-x-5 text-sm">
         {basics.profiles.github && (
-          <a href={basics.profiles.github} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">GitHub</a>
+          <a href={basics.profiles.github} target="_blank" rel="me noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">GitHub</a>
         )}
         {basics.profiles.linkedin && (
-          <a href={basics.profiles.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">LinkedIn</a>
+          <a href={basics.profiles.linkedin} target="_blank" rel="me noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">LinkedIn</a>
         )}
         {basics.profiles.twitter && (
-          <a href={basics.profiles.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Twitter</a>
+          <a href={basics.profiles.twitter} target="_blank" rel="me noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Twitter</a>
         )}
         {basics.whatsapp && (
           <a href={basics.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">WhatsApp</a>

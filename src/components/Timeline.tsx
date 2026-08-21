@@ -31,11 +31,13 @@ export default function Timeline({ items, title }: TimelineProps) {
 
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4">
                 <div>
-                  <div className="font-semibold text-lg tracking-tight">{roleOrDegree}</div>
+                  <h3 className="font-semibold text-lg tracking-tight">{roleOrDegree}</h3>
                   <div className="text-slate-600 dark:text-slate-400">{companyOrSchool}</div>
                 </div>
                 <div className="text-sm text-slate-500 dark:text-slate-400 tabular-nums mt-0.5 sm:mt-0">
-                  {item.startDate} — {item.endDate}
+                  <time dateTime={item.startDate}>{item.startDate}</time>
+                  {' — '}
+                  <time dateTime={item.endDate === 'Present' ? undefined : item.endDate}>{item.endDate}</time>
                   {item.location && <span className="hidden sm:inline"> • {item.location}</span>}
                 </div>
               </div>

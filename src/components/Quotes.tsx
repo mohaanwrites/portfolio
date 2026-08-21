@@ -7,10 +7,10 @@ interface QuotesProps {
 export default function Quotes({ quotes }: QuotesProps) {
   return (
     <div>
-      <div className="uppercase tracking-[1.5px] text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+      <p className="uppercase tracking-[1.5px] text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
         Quotes
-      </div>
-      <h2 className="font-display text-3xl font-semibold tracking-tight mb-10">Lines I keep</h2>
+      </p>
+      <h1 className="font-display text-3xl font-semibold tracking-tight mb-10">Lines I keep</h1>
 
       {quotes.length === 0 ? (
         <p className="text-sm text-slate-500 dark:text-slate-400">No quotes yet.</p>

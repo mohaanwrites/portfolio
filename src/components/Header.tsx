@@ -1,4 +1,5 @@
 import { Moon, Sun, Command } from 'lucide-react';
+import InternalLink from '../lib/internalLink';
 
 interface HeaderProps {
   name: string;
@@ -6,6 +7,9 @@ interface HeaderProps {
   currentView: 'portfolio' | 'notes' | 'quotes';
   showNotes: boolean;
   showQuotes: boolean;
+  homeHref: string;
+  notesHref: string;
+  quotesHref: string;
   onToggleTheme: () => void;
   onOpenPalette: () => void;
   onGoHome: () => void;
@@ -19,6 +23,9 @@ export default function Header({
   currentView,
   showNotes,
   showQuotes,
+  homeHref,
+  notesHref,
+  quotesHref,
   onToggleTheme,
   onOpenPalette,
   onGoHome,
@@ -35,25 +42,25 @@ export default function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-lg dark:border-zinc-800 dark:bg-zinc-950/80">
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-6">
-        <button
-          type="button"
-          onClick={onGoHome}
+        <InternalLink
+          href={homeHref}
           className="font-semibold tracking-tight text-lg"
-          aria-label="Back to portfolio"
+          ariaLabel="Back to portfolio"
+          onNavigate={onGoHome}
         >
           {name}
-        </button>
+        </InternalLink>
 
         <div className="flex items-center gap-3 sm:gap-4">
           {showNotes && (
-            <button type="button" onClick={onOpenNotes} className={linkClass(currentView === 'notes')}>
+            <InternalLink href={notesHref} className={linkClass(currentView === 'notes')} onNavigate={onOpenNotes}>
               Notes
-            </button>
+            </InternalLink>
           )}
           {showQuotes && (
-            <button type="button" onClick={onOpenQuotes} className={linkClass(currentView === 'quotes')}>
+            <InternalLink href={quotesHref} className={linkClass(currentView === 'quotes')} onNavigate={onOpenQuotes}>
               Quotes
-            </button>
+            </InternalLink>
           )}
 
           <button

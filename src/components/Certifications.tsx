@@ -25,7 +25,7 @@ export default function Certifications({ certifications }: CertificationsProps) 
                 {cert.issuer} • {cert.date}
               </div>
               {cert.url && (
-                <a href={cert.url} target="_blank" className="text-sm text-blue-600 hover:underline dark:text-blue-400">View credential →</a>
+                <a href={cert.url} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline dark:text-blue-400">View credential →</a>
               )}
             </div>
           </div>
