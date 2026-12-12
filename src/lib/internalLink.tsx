@@ -1,5 +1,14 @@
 import { MouseEvent, ReactNode } from 'react';
-import { shouldClientNav } from './hashView';
+
+function shouldClientNav(event: {
+  metaKey: boolean;
+  ctrlKey: boolean;
+  shiftKey: boolean;
+  altKey: boolean;
+  button: number;
+}): boolean {
+  return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0;
+}
 
 interface InternalLinkProps {
   href: string;

@@ -1,6 +1,4 @@
 import { Resume } from '../types/resume';
-import { Note, Quote } from '../types/writing';
-import { HashView } from './hashView';
 
 export const SITE_ORIGIN = 'https://mohaanbalakrishnan.dev';
 export const OG_IMAGE_PATH = '/og-image.png';
@@ -32,66 +30,10 @@ export function clipDescription(text: string, max = 160): string {
   return `${compact.slice(0, max - 1).trimEnd()}…`;
 }
 
-export function metaForView(
-  view: HashView,
-  resume: Resume,
-  notes: Note[],
-  quotes: Quote[],
-  getNote: (slug: string) => Note | undefined,
-): PageMeta {
+export function metaForView(resume: Resume): PageMeta {
   const name = resume.basics.name;
   const title = resume.basics.title;
   const location = resume.basics.location;
-  const imageAlt = `${name}, ${title}`;
-
-  if (view.kind === 'quotes') {
-    return {
-      title: `Quotes • ${name}`,
-      description: clipDescription(
-        quotes.length
-          ? `Lines ${name} keeps — ${quotes.length} quotes on systems, design, and craft.`
-          : `Favourite quotes collected by ${name}.`,
-      ),
-      path: '/quotes',
-      type: 'website',
-      imageAlt,
-    };
-  }
-
-  if (view.kind === 'notes') {
-    if (view.slug) {
-      const note = getNote(view.slug);
-      if (!note) {
-        return {
-          title: `Note not found • ${name}`,
-          description: `That note could not be found on ${name}'s site.`,
-          path: `/notes/${view.slug}`,
-          type: 'article',
-          imageAlt,
-        };
-      }
-      return {
-        title: `${note.title} • ${name}`,
-        description: clipDescription(note.excerpt || note.title),
-        path: `/notes/${note.slug}`,
-        type: 'article',
-        publishedTime: note.date,
-        imageAlt: note.title,
-      };
-    }
-
-    return {
-      title: `Notes • ${name}`,
-      description: clipDescription(
-        notes.length
-          ? `Notes, essays, and working thoughts from ${name} on engineering, AI in the SDLC, and craft.`
-          : `Notes from ${name}.`,
-      ),
-      path: '/notes',
-      type: 'website',
-      imageAlt,
-    };
-  }
 
   return {
     title: `${name} — ${title}`,
@@ -100,7 +42,7 @@ export function metaForView(
     ),
     path: '/',
     type: 'profile',
-    imageAlt,
+    imageAlt: `${name}, ${title}`,
   };
 }
 
@@ -126,77 +68,8 @@ export function personJsonLd(resume: Resume) {
   };
 }
 
-export function jsonLdFor(
-  meta: PageMeta,
-  resume: Resume,
-  notes: Note[],
-  quotes: Quote[],
-  note?: Note,
-): Record<string, unknown> {
+export function jsonLdFor(meta: PageMeta, resume: Resume): Record<string, unknown> {
   const person = personJsonLd(resume);
-
-  if (meta.type === 'article' && note) {
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        person,
-        {
-          '@type': 'BlogPosting',
-          headline: note.title,
-          datePublished: note.date,
-          description: meta.description,
-          image: siteUrl(OG_IMAGE_PATH),
-          author: { '@id': `${SITE_ORIGIN}/#person` },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': siteUrl(meta.path),
-          },
-          url: siteUrl(meta.path),
-        },
-      ],
-    };
-  }
-
-  if (meta.path === '/notes') {
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        person,
-        {
-          '@type': 'CollectionPage',
-          name: meta.title,
-          url: siteUrl('/notes'),
-          description: meta.description,
-          hasPart: notes.map((item) => ({
-            '@type': 'BlogPosting',
-            headline: item.title,
-            datePublished: item.date,
-            url: siteUrl(`/notes/${item.slug}`),
-          })),
-        },
-      ],
-    };
-  }
-
-  if (meta.path === '/quotes') {
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        person,
-        {
-          '@type': 'CollectionPage',
-          name: meta.title,
-          url: siteUrl('/quotes'),
-          description: meta.description,
-          hasPart: quotes.map((quote) => ({
-            '@type': 'Quotation',
-            text: quote.text,
-            creator: quote.author,
-          })),
-        },
-      ],
-    };
-  }
 
   return {
     '@context': 'https://schema.org',

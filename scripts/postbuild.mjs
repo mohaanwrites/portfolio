@@ -1,8 +1,5 @@
-import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { marked } from 'marked'
-
-marked.setOptions({ gfm: true })
 
 const distDir = path.resolve('dist')
 const origin = process.env.VITE_CNAME?.trim()
@@ -10,7 +7,6 @@ const origin = process.env.VITE_CNAME?.trim()
   : 'https://mohaanbalakrishnan.dev'
 
 const resume = JSON.parse(await readFile(path.resolve('src/data/resume.json'), 'utf8'))
-const quotes = JSON.parse(await readFile(path.resolve('src/data/quotes.json'), 'utf8')).quotes ?? []
 
 function esc(value) {
   return String(value)
@@ -18,74 +14,6 @@ function esc(value) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
-}
-
-function parseFrontmatter(raw) {
-  const text = raw.replace(/^\uFEFF/, '')
-  const match = text.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)
-  if (!match) {
-    return { data: {}, content: text }
-  }
-
-  const data = {}
-  for (const line of match[1].split(/\r?\n/)) {
-    const trimmed = line.trim()
-    if (!trimmed || trimmed.startsWith('#')) continue
-    const colon = trimmed.indexOf(':')
-    if (colon <= 0) continue
-    const key = trimmed.slice(0, colon).trim()
-    let value = trimmed.slice(colon + 1).trim()
-    if (
-      (value.startsWith('"') && value.endsWith('"') && value.length >= 2) ||
-      (value.startsWith("'") && value.endsWith("'") && value.length >= 2)
-    ) {
-      value = value.slice(1, -1)
-    }
-    if (key === 'title' || key === 'date' || key === 'excerpt') data[key] = value
-    else if (key === 'draft') data.draft = value === 'true' || value === 'yes'
-  }
-
-  return { data, content: text.slice(match[0].length) }
-}
-
-function excerptFromMarkdown(body) {
-  const paragraph = body
-    .split(/\n\s*\n/)
-    .map((block) =>
-      block
-        .replace(/^#{1,6}\s+/gm, '')
-        .replace(/[*_`]/g, '')
-        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-        .trim(),
-    )
-    .find((block) => block.length > 0)
-
-  if (!paragraph) return ''
-  return paragraph.length > 160 ? `${paragraph.slice(0, 157).trimEnd()}…` : paragraph
-}
-
-async function loadNotes() {
-  const notesDir = path.resolve('content/notes')
-  const files = (await readdir(notesDir)).filter((name) => name.toLowerCase().endsWith('.md'))
-  const notes = []
-
-  for (const file of files) {
-    const raw = await readFile(path.join(notesDir, file), 'utf8')
-    const { data, content } = parseFrontmatter(raw)
-    const title = data.title?.trim() ?? ''
-    const date = data.date?.trim() ?? ''
-    if (!title || !date || data.draft) continue
-
-    notes.push({
-      slug: file.replace(/\.md$/i, ''),
-      title,
-      date,
-      excerpt: data.excerpt?.trim() || excerptFromMarkdown(content),
-      html: marked.parse(content, { async: false }),
-    })
-  }
-
-  return notes.sort((a, b) => b.date.localeCompare(a.date))
 }
 
 function setMeta(html, attr, key, content) {
@@ -154,7 +82,7 @@ function personLd() {
   }
 }
 
-function homeSnapshot(notes) {
+function homeSnapshot() {
   const jobs = resume.experience
     .map(
       (item) => `
@@ -176,10 +104,6 @@ function homeSnapshot(notes) {
     )
     .join('')
 
-  const noteLinks = notes
-    .map((note) => `<li><a href="/notes/${esc(note.slug)}">${esc(note.title)}</a></li>`)
-    .join('')
-
   return `
     <header>
       <h1>${esc(resume.basics.name)}</h1>
@@ -197,12 +121,6 @@ function homeSnapshot(notes) {
       <h2>Projects</h2>
       ${projects}
     </section>
-    ${
-      notes.length
-        ? `<nav aria-label="Notes"><h2>Notes</h2><ul>${noteLinks}</ul></nav>`
-        : ''
-    }
-    ${quotes.length ? `<p><a href="/quotes">Quotes</a></p>` : ''}
     <p><a href="mailto:${esc(resume.basics.email)}">${esc(resume.basics.email)}</a></p>
   `
 }
@@ -219,7 +137,6 @@ async function writePage(relativePath, html) {
   await writeFile(fullPath, html, 'utf8')
 }
 
-const notes = await loadNotes()
 const shell = await readFile(path.join(distDir, 'index.html'), 'utf8')
 const name = resume.basics.name
 const imageAlt = `${name}, ${resume.basics.title}`
@@ -257,122 +174,9 @@ const pages = [
         },
       ],
     },
-    snapshot: homeSnapshot(notes),
+    snapshot: homeSnapshot(),
   },
 ]
-
-if (notes.length) {
-  pages.push({
-    file: path.join('notes', 'index.html'),
-    title: `Notes • ${name}`,
-    description: clip(`Notes, essays, and working thoughts from ${name} on engineering, AI in the SDLC, and craft.`),
-    url: `${origin}/notes`,
-    type: 'website',
-    imageAlt,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        personLd(),
-        {
-          '@type': 'CollectionPage',
-          name: `Notes • ${name}`,
-          url: `${origin}/notes`,
-          hasPart: notes.map((note) => ({
-            '@type': 'BlogPosting',
-            headline: note.title,
-            datePublished: note.date,
-            url: `${origin}/notes/${note.slug}`,
-          })),
-        },
-      ],
-    },
-    snapshot: `
-      <h1>Notes</h1>
-      <ul>
-        ${notes
-          .map(
-            (note) =>
-              `<li><a href="/notes/${esc(note.slug)}"><time datetime="${esc(note.date)}">${esc(note.date)}</time> ${esc(note.title)}</a><p>${esc(note.excerpt)}</p></li>`,
-          )
-          .join('')}
-      </ul>
-    `,
-  })
-
-  for (const note of notes) {
-    pages.push({
-      file: path.join('notes', note.slug, 'index.html'),
-      title: `${note.title} • ${name}`,
-      description: clip(note.excerpt || note.title),
-      url: `${origin}/notes/${note.slug}`,
-      type: 'article',
-      imageAlt: note.title,
-      publishedTime: note.date,
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@graph': [
-          personLd(),
-          {
-            '@type': 'BlogPosting',
-            headline: note.title,
-            datePublished: note.date,
-            description: clip(note.excerpt || note.title),
-            image: `${origin}/og-image.png`,
-            author: { '@id': `${origin}/#person` },
-            mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}/notes/${note.slug}` },
-            url: `${origin}/notes/${note.slug}`,
-          },
-        ],
-      },
-      snapshot: `
-        <article>
-          <p><a href="/notes">Notes</a></p>
-          <h1>${esc(note.title)}</h1>
-          <time datetime="${esc(note.date)}">${esc(note.date)}</time>
-          <div>${note.html}</div>
-        </article>
-      `,
-    })
-  }
-}
-
-if (quotes.length) {
-  pages.push({
-    file: path.join('quotes', 'index.html'),
-    title: `Quotes • ${name}`,
-    description: clip(`Lines ${name} keeps — ${quotes.length} quotes on systems, design, and craft.`),
-    url: `${origin}/quotes`,
-    type: 'website',
-    imageAlt,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        personLd(),
-        {
-          '@type': 'CollectionPage',
-          name: `Quotes • ${name}`,
-          url: `${origin}/quotes`,
-          hasPart: quotes.map((quote) => ({
-            '@type': 'Quotation',
-            text: quote.text,
-            creator: quote.author,
-          })),
-        },
-      ],
-    },
-    snapshot: `
-      <h1>Lines I keep</h1>
-      <ul>
-        ${quotes
-          .map(
-            (quote) =>
-              `<li><blockquote>${esc(quote.text)}</blockquote><p>— ${esc(quote.author)}${quote.source ? `, ${esc(quote.source)}` : ''}</p></li>`,
-          )
-          .join('')}
-      </ul>
-    `,
-  })
-}
 
 for (const page of pages) {
   await writePage(page.file, applySeo(shell, page))
