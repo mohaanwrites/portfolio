@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site of [Mohaan Balakrishnan](https://mohaanbalakrishnan.dev), a Software Engineering Manager based in Chennai.
+Personal site of [Mohaan Balakrishnan](https://mohaanbalakrishnan.dev), a Technical Engineering Manager based in Chennai.
 
 Live: **https://mohaanbalakrishnan.dev**
 

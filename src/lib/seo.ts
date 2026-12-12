@@ -30,19 +30,23 @@ export function clipDescription(text: string, max = 160): string {
   return `${compact.slice(0, max - 1).trimEnd()}…`;
 }
 
+export function cityFromLocation(location: string): string {
+  return location.split(',')[0]?.trim() || location;
+}
+
 export function metaForView(resume: Resume): PageMeta {
   const name = resume.basics.name;
   const title = resume.basics.title;
-  const location = resume.basics.location;
+  const city = cityFromLocation(resume.basics.location);
 
   return {
-    title: `${name} — ${title}`,
+    title: `${title} in ${city} — ${name}`,
     description: clipDescription(
-      `${name} is a ${title} in ${location}, leading scalable product engineering, design systems, and AI in the SDLC.`,
+      `${title} in ${city}. 15+ years leading health-tech, payments, and cloud teams. Open to hiring conversations.`,
     ),
     path: '/',
     type: 'profile',
-    imageAlt: `${name}, ${title}`,
+    imageAlt: `${name}, ${title} in ${city}`,
   };
 }
 
@@ -51,17 +55,40 @@ export function personJsonLd(resume: Resume) {
   const sameAs = [resume.basics.profiles.github, resume.basics.profiles.linkedin, resume.basics.profiles.twitter].filter(
     (url): url is string => Boolean(url),
   );
+  const city = cityFromLocation(resume.basics.location);
+  const locationParts = resume.basics.location.split(',');
+  const countryName = locationParts[locationParts.length - 1]?.trim();
+  const addressCountry = countryName === 'India' ? 'IN' : countryName;
 
   return {
     '@type': 'Person',
     '@id': `${SITE_ORIGIN}/#person`,
     name: resume.basics.name,
     jobTitle: resume.basics.title,
+    description: metaForView(resume).description,
     url: SITE_ORIGIN,
     email: resume.basics.email ? `mailto:${resume.basics.email}` : undefined,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: resume.basics.location,
+      addressLocality: city,
+      addressCountry,
+    },
+    homeLocation: {
+      '@type': 'Place',
+      name: resume.basics.location,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: city,
+        addressCountry,
+      },
+    },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: resume.basics.title,
+      occupationLocation: {
+        '@type': 'City',
+        name: city,
+      },
     },
     sameAs,
     knowsAbout: skills,

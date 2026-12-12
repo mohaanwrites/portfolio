@@ -27,9 +27,9 @@ export default function Hero({ basics, summary, onScrollTo }: HeroProps) {
         <h1 className="font-display text-6xl sm:text-7xl font-semibold tracking-tighter">
           {basics.name}
         </h1>
-        <p className="mt-3 text-2xl text-slate-600 dark:text-slate-400">
-          {basics.title}
-        </p>
+        <h2 className="mt-3 text-2xl font-normal text-slate-600 dark:text-slate-400">
+          {basics.title} in {basics.location.split(',')[0]?.trim()}
+        </h2>
         <p className="mt-1 text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
           {basics.location}
         </p>

@@ -61,7 +61,7 @@ $g.DrawString("Mohaan Balakrishnan", $nameFont, $white, 392, 232)
 
 $muted = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 148, 163, 184))
 $titleFont = New-Object Drawing.Font "Segoe UI", 26, ([Drawing.FontStyle]::Regular), ([Drawing.GraphicsUnit]::Pixel)
-$g.DrawString("Software Engineering Manager  ·  Chennai", $titleFont, $muted, 394, 312)
+$g.DrawString("Technical Engineering Manager  ·  Chennai", $titleFont, $muted, 394, 312)
 
 $accent = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 96, 165, 250))
 $domainFont = New-Object Drawing.Font "Segoe UI", 22, ([Drawing.FontStyle]::Regular), ([Drawing.GraphicsUnit]::Pixel)

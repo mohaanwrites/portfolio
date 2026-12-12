@@ -65,18 +65,41 @@ function applySeo(html, seo) {
   return next
 }
 
+function cityFromLocation(location) {
+  return location.split(',')[0]?.trim() || location
+}
+
 function personLd() {
   const skills = Object.values(resume.skills ?? {}).flat().filter(Boolean)
+  const city = cityFromLocation(resume.basics.location)
+  const countryName = resume.basics.location.split(',').at(-1)?.trim()
+  const addressCountry = countryName === 'India' ? 'IN' : countryName
   return {
     '@type': 'Person',
     '@id': `${origin}/#person`,
     name: resume.basics.name,
     jobTitle: resume.basics.title,
+    description: homeDescription,
     url: origin,
     email: resume.basics.email ? `mailto:${resume.basics.email}` : undefined,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: resume.basics.location,
+      addressLocality: city,
+      addressCountry,
+    },
+    homeLocation: {
+      '@type': 'Place',
+      name: resume.basics.location,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: city,
+        addressCountry,
+      },
+    },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: resume.basics.title,
+      occupationLocation: { '@type': 'City', name: city },
     },
     sameAs: [resume.basics.profiles?.github, resume.basics.profiles?.linkedin, resume.basics.profiles?.twitter].filter(
       Boolean,
@@ -110,7 +133,9 @@ function homeSnapshot() {
   return `
     <header>
       <h1>${esc(resume.basics.name)}</h1>
-      <p>${esc(resume.basics.title)} · ${esc(resume.basics.location)}</p>
+      <h2>${esc(resume.basics.title)} in ${esc(cityFromLocation(resume.basics.location))}</h2>
+      <p>${esc(resume.basics.location)}</p>
+      <p>Open to conversations with teams hiring a technical engineering manager in Chennai, or hiring remotely.</p>
     </header>
     <section>
       <h2>About</h2>
@@ -142,15 +167,16 @@ async function writePage(relativePath, html) {
 
 const shell = await readFile(path.join(distDir, 'index.html'), 'utf8')
 const name = resume.basics.name
-const imageAlt = `${name}, ${resume.basics.title}`
+const city = cityFromLocation(resume.basics.location)
+const imageAlt = `${name}, ${resume.basics.title} in ${city}`
 const homeDescription = clip(
-  `${name} is a ${resume.basics.title} in ${resume.basics.location}, leading scalable product engineering, design systems, and AI in the SDLC.`,
+  `${resume.basics.title} in ${city}. 15+ years leading health-tech, payments, and cloud teams. Open to hiring conversations.`,
 )
 
 const pages = [
   {
     file: 'index.html',
-    title: `${name} — ${resume.basics.title}`,
+    title: `${resume.basics.title} in ${city} — ${name}`,
     description: homeDescription,
     url: `${origin}/`,
     type: 'website',
@@ -171,7 +197,7 @@ const pages = [
           '@type': 'ProfilePage',
           '@id': `${origin}/#profile`,
           url: origin,
-          name: `${name} — ${resume.basics.title}`,
+          name: `${resume.basics.title} in ${city} — ${name}`,
           about: { '@id': `${origin}/#person` },
           mainEntity: { '@id': `${origin}/#person` },
         },

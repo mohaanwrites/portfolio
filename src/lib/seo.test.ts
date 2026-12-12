@@ -14,10 +14,11 @@ describe('clipDescription', () => {
 });
 
 describe('metaForView', () => {
-  it('builds homepage title and description from the resume', () => {
+  it('builds a recruiter-facing homepage title and description', () => {
     const meta = metaForView(resume);
-    expect(meta.title).toContain(resume.basics.name);
-    expect(meta.title).toContain(resume.basics.title);
+    expect(meta.title).toBe('Technical Engineering Manager in Chennai — Mohaan Balakrishnan');
+    expect(meta.description).toContain('Technical Engineering Manager in Chennai');
+    expect(meta.description).toContain('hiring');
     expect(meta.path).toBe('/');
     expect(meta.type).toBe('profile');
     expect(meta.description.length).toBeGreaterThan(40);
@@ -28,9 +29,14 @@ describe('metaForView', () => {
 describe('jsonLdFor', () => {
   it('emits Person + WebSite + ProfilePage on the homepage', () => {
     const meta = metaForView(resume);
-    const graph = jsonLdFor(meta, resume) as { '@graph': Array<{ '@type': string }> };
+    const graph = jsonLdFor(meta, resume) as {
+      '@graph': Array<{ '@type': string; address?: { addressLocality?: string }; hasOccupation?: { name?: string } }>;
+    };
     const types = graph['@graph'].map((node) => node['@type']);
     expect(types).toEqual(expect.arrayContaining(['Person', 'WebSite', 'ProfilePage']));
+    const person = graph['@graph'].find((node) => node['@type'] === 'Person');
+    expect(person?.address?.addressLocality).toBe('Chennai');
+    expect(person?.hasOccupation?.name).toBe('Technical Engineering Manager');
   });
 });
 

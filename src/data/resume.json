@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Mohaan Balakrishnan",
-    "title": "Software Engineering Manager",
+    "title": "Technical Engineering Manager",
     "location": "Chennai, India",
     "email": "mohaanbalakrishnan@gmail.com",
     "profiles": {
@@ -9,11 +9,11 @@
       "linkedin": "https://linkedin.com/in/mohaanbalakrishnan"
     }
   },
-  "summary": "Outcome-driven Software Engineering Manager with 15+ years of experience delivering scalable, high-performance product experiences. I specialise in turning complex problems into simple, reliable systems and workflows, with a strong focus on design systems, accessibility, and engineering craft. Currently leading an enterprise-grade health‑tech team building a UK Community Care EPR as an Engineering Manager, I combine hands-on technical expertise with strategic technical leadership to drive product quality, velocity, and operational excellence.",
+  "summary": "Outcome-driven Technical Engineering Manager with 15+ years of experience delivering scalable, high-performance product experiences. I specialise in turning complex problems into simple, reliable systems and workflows, with a strong focus on design systems, accessibility, and engineering craft. Currently leading an enterprise-grade health‑tech team building a UK Community Care EPR as an Engineering Manager, I combine hands-on technical expertise with strategic technical leadership to drive product quality, velocity, and operational excellence.",
   "experience": [
     {
       "company": "Enlivio Health (formerly EMIS)",
-      "title": "Engineering Manager",
+      "title": "Technical Engineering Manager",
       "startDate": "2018-04",
       "endDate": "Present",
       "location": "Chennai, India",

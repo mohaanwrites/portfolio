@@ -12,7 +12,7 @@ export default function Contact({ basics }: ContactProps) {
       <h2 className="font-display text-4xl font-semibold tracking-tight mb-4">Let's talk</h2>
 
       <p className="text-slate-600 dark:text-slate-300 max-w-md">
-        I'm currently open to interesting opportunities and collaborations. Reach out and let's build something great.
+        Open to conversations with teams hiring a technical engineering manager in Chennai, or hiring remotely. Email me and tell me about the role.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
