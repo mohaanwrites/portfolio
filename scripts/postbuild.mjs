@@ -58,7 +58,10 @@ function applySeo(html, seo) {
     /<script type="application\/ld\+json" id="json-ld">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" id="json-ld">\n${JSON.stringify(seo.jsonLd, null, 2)}\n    </script>`,
   )
-  next = next.replace(/<div id="root"><\/div>/, `<div id="root">${seo.snapshot}</div>`)
+  next = next.replace(
+    /<div id="root"><\/div>/,
+    `<div id="root"><div id="prerender">${seo.snapshot}</div></div>`,
+  )
   return next
 }
 
