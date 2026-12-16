@@ -62,6 +62,7 @@ function applySeo(html, seo) {
     /<div id="root"><\/div>/,
     `<div id="root"><div id="prerender">${seo.snapshot}</div></div>`,
   )
+  next = setLink(next, 'describedby', `${origin}/llms.txt`)
   return next
 }
 
@@ -159,6 +160,113 @@ function clip(text, max = 160) {
   return `${compact.slice(0, max - 1).trimEnd()}…`
 }
 
+function mdLink(label, url, note) {
+  const safeLabel = String(label).replace(/[[\]]/g, '')
+  const line = `- [${safeLabel}](${url})`
+  if (!note) return line
+  return `${line}: ${String(note).replace(/\s+/g, ' ').trim()}`
+}
+
+function visibleSections(data) {
+  const candidates = [
+    ['about', 'About', Boolean(data.summary)],
+    ['experience', 'Experience', data.experience.length > 0],
+    ['education', 'Education', data.education.length > 0],
+    ['skills', 'Skills', Object.values(data.skills ?? {}).some((values) => values.length > 0)],
+    ['projects', 'Projects', data.projects.length > 0],
+    ['certifications', 'Certifications', data.certifications.length > 0],
+    [
+      'contact',
+      'Contact',
+      Boolean(data.basics.email || data.basics.profiles?.github || data.basics.profiles?.linkedin),
+    ],
+  ]
+  return candidates.filter(([, , visible]) => visible).map(([id, label]) => ({ id, label }))
+}
+
+function renderLlmsTxt(data, siteOrigin) {
+  const base = siteOrigin.endsWith('/') ? siteOrigin : `${siteOrigin}/`
+  const name = data.basics.name
+  const title = data.basics.title
+  const city = cityFromLocation(data.basics.location)
+  const sectionNotes = {
+    about: 'Professional summary.',
+    experience: 'Roles, dates, and selected outcomes.',
+    education: 'Degrees and institutions.',
+    skills: 'Languages, frameworks, cloud, data, and delivery tools.',
+    projects: 'Products shipped with those teams.',
+    certifications: 'Credentials.',
+    contact: 'Email and public profiles. Open to engineering manager roles in Chennai or remote.',
+  }
+
+  const lines = [
+    `# ${name}`,
+    '',
+    `> ${title} in ${city}. 15+ years leading health-tech, payments, and cloud teams. Open to hiring conversations.`,
+    '',
+    `Base URL: ${base}`,
+    '',
+    String(data.summary).replace(/\s+/g, ' ').trim(),
+    '',
+    'The site is a single page. Each link below opens that page at the matching section.',
+    '',
+    '## Sections',
+    '',
+    mdLink('Home', base, `${title} in ${city}. Full resume.`),
+    ...visibleSections(data).map((section) => mdLink(section.label, `${base}#${section.id}`, sectionNotes[section.id])),
+  ]
+
+  if (data.experience.length > 0) {
+    lines.push(
+      '',
+      '## Experience',
+      '',
+      ...data.experience.map((job) =>
+        mdLink(
+          `${job.title}, ${job.company}`,
+          `${base}#experience`,
+          `${job.startDate} – ${job.endDate}. ${job.location}.`,
+        ),
+      ),
+    )
+  }
+
+  if (data.education.length > 0) {
+    lines.push(
+      '',
+      '## Education',
+      '',
+      ...data.education.map((item) =>
+        mdLink(item.degree, `${base}#education`, `${item.institution}, ${item.startDate} – ${item.endDate}.`),
+      ),
+    )
+  }
+
+  if (data.projects.length > 0) {
+    lines.push(
+      '',
+      '## Projects',
+      '',
+      ...data.projects.map((project) =>
+        mdLink(project.name, project.url || `${base}#projects`, project.description),
+      ),
+    )
+  }
+
+  const profiles = []
+  if (data.basics.email) profiles.push(mdLink('Email', `mailto:${data.basics.email}`, data.basics.email))
+  if (data.basics.profiles?.github) profiles.push(mdLink('GitHub', data.basics.profiles.github, 'Public code.'))
+  if (data.basics.profiles?.linkedin) {
+    profiles.push(mdLink('LinkedIn', data.basics.profiles.linkedin, 'Professional profile.'))
+  }
+  if (data.basics.profiles?.twitter) profiles.push(mdLink('Twitter', data.basics.profiles.twitter, 'Public posts.'))
+  if (profiles.length > 0) {
+    lines.push('', '## Profiles', '', ...profiles)
+  }
+
+  return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`
+}
+
 async function writePage(relativePath, html) {
   const fullPath = path.join(distDir, relativePath)
   await mkdir(path.dirname(fullPath), { recursive: true })
@@ -238,6 +346,8 @@ Sitemap: ${origin}/sitemap.xml
   'utf8',
 )
 
+await writeFile(path.join(distDir, 'llms.txt'), renderLlmsTxt(resume, origin), 'utf8')
+
 const domain = process.env.VITE_CNAME?.trim()
 if (domain) {
   await writeFile(path.join(distDir, 'CNAME'), `${domain}\n`, 'utf8')
@@ -246,4 +356,4 @@ if (domain) {
   console.log('postbuild: VITE_CNAME not set, skipping CNAME generation')
 }
 
-console.log(`postbuild: wrote ${pages.length} HTML routes, sitemap.xml, robots.txt, 404.html`)
+console.log(`postbuild: wrote ${pages.length} HTML routes, sitemap.xml, robots.txt, llms.txt, 404.html`)
