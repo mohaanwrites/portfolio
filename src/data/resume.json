@@ -92,7 +92,7 @@
     {
       "name": "EMIS-X",
       "description": "Next generation enterprise Saas platform focussing on EHR, AI, and interoperability for GP practices and community care organisations across the UK",
-      "url": "https://www.emishealth.com/emis-x/emis-x-gp",
+      "url": "https://www.enliviohealth.com/emis-web/emis-x-gp",
       "tech": ["React", "TypeScript", "AWS", ".NET Web API", "PostgreSQL"],
       "highlights": ["Next generation EHR platform MVP currently used by early adopter GP practices and community care organisations across the UK"]
     },
