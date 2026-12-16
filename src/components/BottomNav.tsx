@@ -83,7 +83,7 @@ export default function BottomNav({ sections, onNavigate }: BottomNavProps) {
               }}
               className={`flex flex-col items-center justify-center gap-px rounded-2xl px-3.5 py-1.5 text-[10px] transition-all min-w-[52px] ${
                 isActive
-                  ? 'nav-item-active bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400'
+                  ? 'nav-item-active bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-zinc-800'
               }`}
             >

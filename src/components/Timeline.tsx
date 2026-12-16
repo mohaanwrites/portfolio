@@ -22,8 +22,8 @@ export default function Timeline({ items, title }: TimelineProps) {
             <motion.div 
               key={index}
               className="relative pl-8 border-l border-slate-200 dark:border-zinc-800"
-              initial={{ opacity: 0.6, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 10 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: Math.min(index * 0.03, 0.15) }}
             >

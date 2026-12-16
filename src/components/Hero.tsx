@@ -59,7 +59,7 @@ export default function Hero({ basics, summary, onScrollTo }: HeroProps) {
           </button>
         </div>
 
-        <div className="mt-12 text-[10px] uppercase tracking-[3px] text-slate-400 dark:text-slate-500">
+        <div className="mt-12 text-[10px] uppercase tracking-[3px] text-slate-600 dark:text-slate-400">
           Scroll to explore • Press <span className="font-mono">/</span> or <span className="font-mono">⌘ + K </span> or <span className="font-mono"> Ctrl + K</span>
         </div>
       </div>
