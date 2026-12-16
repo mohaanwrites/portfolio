@@ -99,7 +99,7 @@
     {
       "name": "EMISWeb Community",
       "description": "Enterprise grade EHR platform for Community Care Organisations and Clinical Services across the UK",
-      "url": "https://emisprod.service-now.com/csm?id=emisweb_community_home",
+      "url": "https://www.enliviohealth.com/sectors/community-care",
       "tech": [".NET Framework", "WPF", "WinForms", "SQL Server", "Remoting"],
       "highlights": ["Used by Community Care Organisations and Clinical Services across the UK"]
     },
