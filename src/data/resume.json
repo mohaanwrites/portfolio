@@ -18,7 +18,9 @@
       "endDate": "Present",
       "location": "Chennai, India",
       "highlights": [
-        "Scaled engineering team from 5 to 20 during major restructure; built high-performance culture and best practices that lifted productivity 30%",
+        "Onboarded into Mission 30 and shipped one user journey in less than 30 days to production leveraging AI SDLC and Guardrails, enabling clinicians to orientate themselves about the patient before the consultation and improving patient experience and outcomes",
+        "Delivered a new modernisation experience tailored for community care organisations to record structured notes through templates passing all clinical safety and regulatory checks, improving patient care and reducing errors",  
+        "Scaled engineering team from 5 to 20 during major restructure; built high-performance culture and best practices that lifted productivity by 30%",
         "Led 20+ engineers delivering and scaling an $18M enterprise EHR platform used by 400+ UK organizations and 85K daily active users (full FHIR, HL7 & GDPR compliance)",
         "Drove AI SDLC transformation with AI Skills, Guardrails & Steers — moved from PoCs to governed, production-grade workflows that significantly increased velocity",
         "Owned architecture and technical direction for AWS cloud-native EHR platform (microservices, REST APIs, ReactJS); led design reviews and enforced quality standards",
